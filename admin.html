@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel Administrativo - HidenSystems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">Hiden<span>Systems</span> IPTV</a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="plans.html">Planos</a>
+        <a href="support.html">Suporte</a>
+        <a href="dashboard.html" class="btn btn-outline">Área do Cliente</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container admin">
+    <h1>Painel Administrativo</h1>
+    <section class="grid-3">
+      <div class="card stat"><h3>Vendas Hoje</h3><p id="sales-today">0</p></div>
+      <div class="card stat"><h3>Clientes Ativos</h3><p id="active-clients">0</p></div>
+      <div class="card stat"><h3>Receita Mensal</h3><p id="mrr">R$ 0,00</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Relatórios</h2>
+      <canvas id="salesChart" height="100"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Assinaturas</h2>
+      <div class="table-actions">
+        <input type="search" id="search" placeholder="Buscar por nome ou email" />
+        <button class="btn" id="export-csv">Exportar CSV</button>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Cliente</th><th>Email</th><th>Plano</th><th>Status</th><th>Renova em</th></tr>
+        </thead>
+        <tbody id="subs-body">
+          <tr><td colspan="5">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>HidenSystems</strong>
+        <p>Streaming moderno com segurança, alta disponibilidade e suporte.</p>
+      </div>
+      <div class="footer-links">
+        <a href="support.html">Suporte</a>
+        <a href="plans.html">Planos e Preços</a>
+        <a href="login.html">Área do Cliente</a>
+        <a href="admin.html">Painel Administrativo</a>
+      </div>
+      <div class="footer-legal">
+        <small>© <span id="year"></span> HidenSystems. Todos os direitos reservados.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Proteção mock: exige login de administrador
+      requireAdminAuth();
+      loadAdminData();
+    });
+  </script>
+</body>
+</html>

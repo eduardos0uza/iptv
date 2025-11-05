@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastrar - HidenSystems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">Hiden<span>Systems</span> IPTV</a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="plans.html">Planos</a>
+        <a href="support.html">Suporte</a>
+        <a href="login.html" class="btn btn-outline">Entrar</a>
+        <a class="active" href="signup.html" class="btn">Cadastrar</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container form-page">
+    <h1>Criar conta</h1>
+    <form id="signup-form" class="card form-card">
+      <label>Nome completo
+        <input type="text" name="name" required placeholder="Seu nome" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="seu@email.com" />
+      </label>
+      <label>Senha
+        <input type="password" name="password" required placeholder="••••••••" />
+      </label>
+      <label>Confirmar Senha
+        <input type="password" name="confirm" required placeholder="••••••••" />
+      </label>
+      <button class="btn" type="submit">Cadastrar</button>
+      <p class="form-hint">Já possui conta? <a href="login.html">Entrar</a></p>
+      <p id="signup-msg" class="form-msg" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>HidenSystems</strong>
+        <p>Streaming moderno com segurança, alta disponibilidade e suporte.</p>
+      </div>
+      <div class="footer-links">
+        <a href="support.html">Suporte</a>
+        <a href="plans.html">Planos e Preços</a>
+        <a href="login.html">Área do Cliente</a>
+        <a href="admin.html">Painel Administrativo</a>
+      </div>
+      <div class="footer-legal">
+        <small>© <span id="year"></span> HidenSystems. Todos os direitos reservados.</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

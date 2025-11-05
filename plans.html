@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planos e Preços - HidenSystems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/payments.js"></script>
+  <script defer src="assets/js/auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">Hiden<span>Systems</span> IPTV</a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a class="active" href="plans.html">Planos</a>
+        <a href="support.html">Suporte</a>
+        <a href="login.html" class="btn btn-outline">Entrar</a>
+        <a href="signup.html" class="btn">Cadastrar</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Planos e Preços</h1>
+    <p>Escolha o plano ideal e comece a assistir agora. Cobrança segura com gateways confiáveis e renovação automática opcional.</p>
+    <div class="pricing-grid">
+      <div class="price-card" data-plan="mensal">
+        <h2>Mensal</h2>
+        <p class="price"><span>R$</span>29,90<span>/30 dias</span></p>
+        <ul>
+          <li>Acesso completo aos canais</li>
+          <li>1 conexão simultânea</li>
+          <li>Suporte básico</li>
+        </ul>
+        <div class="actions">
+          <button class="btn select-plan" data-plan-id="monthly">Assinar Mensal</button>
+          <button class="btn btn-outline pay-pix" data-plan-id="monthly">Pagar com PIX</button>
+        </div>
+      </div>
+      <div class="price-card popular" data-plan="trimestral">
+        <h2>Trimestral</h2>
+        <p class="price"><span>R$</span>79,90<span>/90 dias</span></p>
+        <ul>
+          <li>Acesso completo aos canais</li>
+          <li>2 conexões simultâneas</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <div class="actions">
+          <button class="btn select-plan" data-plan-id="quarterly">Assinar Trimestral</button>
+          <button class="btn btn-outline pay-pix" data-plan-id="quarterly">Pagar com PIX</button>
+        </div>
+      </div>
+      <div class="price-card" data-plan="anual">
+        <h2>Anual</h2>
+        <p class="price"><span>R$</span>249,90<span>/365 dias</span></p>
+        <ul>
+          <li>Acesso completo aos canais</li>
+          <li>3 conexões simultâneas</li>
+          <li>Suporte VIP</li>
+        </ul>
+        <div class="actions">
+          <button class="btn select-plan" data-plan-id="yearly">Assinar Anual</button>
+          <button class="btn btn-outline pay-pix" data-plan-id="yearly">Pagar com PIX</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="payment-info">
+      <h2>Pagamento Seguro</h2>
+      <p>Integração disponível com Mercado Pago, PagSeguro e PIX. Após escolher o plano, você será direcionado para o checkout seguro. Para cobrança recorrente, ative no painel do cliente.</p>
+      <div class="gateways">
+        <img alt="Mercado Pago" class="gateway-logo" src="assets/img/mercado-pago.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+        <span class="gateway-badge" style="display:none">Mercado Pago</span>
+        <img alt="PIX" class="gateway-logo" src="assets/img/pix.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+        <span class="gateway-badge" style="display:none">PIX</span>
+        <img alt="PagSeguro" class="gateway-logo" src="assets/img/pagseguro.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+        <span class="gateway-badge" style="display:none">PagSeguro</span>
+      </div>
+    </section>
+    
+    <!-- Modal PIX -->
+    <div class="modal" id="pix-modal" hidden>
+      <div class="modal-content card">
+        <h3>Pagamento via PIX</h3>
+        <p>Use o QR ou copie o código abaixo para pagar seu plano.</p>
+        <div class="grid-2">
+          <div>
+            <img id="pix-qr" alt="QR PIX" style="max-width: 220px; border-radius: 8px;" />
+          </div>
+          <div>
+            <label>Código PIX (copia e cola)</label>
+            <textarea id="pix-code" rows="5" readonly></textarea>
+            <button class="btn" id="copy-pix">Copiar código</button>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:12px;">
+          <button class="btn btn-outline" id="close-pix">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>HidenSystems</strong>
+        <p>Streaming moderno com segurança, alta disponibilidade e suporte.</p>
+      </div>
+      <div class="footer-links">
+        <a href="support.html">Suporte</a>
+        <a href="plans.html">Planos e Preços</a>
+        <a href="login.html">Área do Cliente</a>
+        <a href="admin.html">Painel Administrativo</a>
+      </div>
+      <div class="footer-legal">
+        <small>© <span id="year"></span> HidenSystems. Todos os direitos reservados.</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

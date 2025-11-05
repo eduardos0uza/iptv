@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suporte ao Cliente - HidenSystems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/api.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">Hiden<span>Systems</span> IPTV</a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="plans.html">Planos</a>
+        <a class="active" href="support.html">Suporte</a>
+        <a href="login.html" class="btn btn-outline">Entrar</a>
+        <a href="signup.html" class="btn">Cadastrar</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Suporte ao Cliente</h1>
+    <p>Precisa de ajuda? Fale conosco pelo formulário abaixo ou via WhatsApp.</p>
+    <section class="grid-2">
+      <form id="support-form" class="card form-card">
+        <label>Nome
+          <input type="text" name="name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required />
+        </label>
+        <label>Assunto
+          <input type="text" name="subject" required />
+        </label>
+        <label>Mensagem
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+        <p id="support-msg" class="form-msg" aria-live="polite"></p>
+      </form>
+      <div class="card">
+        <h2>Atendimento</h2>
+        <p>Horário comercial e plantão para emergências.</p>
+        <p><a class="btn btn-outline" href="https://wa.me/5500000000000" target="_blank">WhatsApp</a></p>
+        <p><a class="btn btn-outline" href="mailto:suporte@HidenSystems.com">Email</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>HidenSystems</strong>
+        <p>Streaming moderno com segurança, alta disponibilidade e suporte.</p>
+      </div>
+      <div class="footer-links">
+        <a href="support.html">Suporte</a>
+        <a href="plans.html">Planos e Preços</a>
+        <a href="login.html">Área do Cliente</a>
+        <a href="admin.html">Painel Administrativo</a>
+      </div>
+      <div class="footer-legal">
+        <small>© <span id="year"></span> HidenSystems. Todos os direitos reservados.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('support-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('support-msg');
+      msg.textContent = 'Enviando...';
+      try {
+        // Placeholder de integração com backend
+        msg.textContent = 'Mensagem enviada! Nosso suporte entrará em contato.';
+      } catch (err) {
+        msg.textContent = 'Erro ao enviar. Tente novamente mais tarde.';
+      }
+    });
+  </script>
+</body>
+</html>
